@@ -1,6 +1,7 @@
 ---
-name: Company Research
+name: company-research
 description: Research a company for a job. Use when the user is interviewing at, applying to, evaluating an offer from, or sizing up a potential employer — triggers on phrases like "research {company}", "I have an interview at {company}", "should I apply to {company}", "what do I need to know about {company}", or when a job posting URL is shared with intent to apply. Auto-detects company stage (early startup, growth, late-stage private, public, bootstrapped) and tailors the homework and interview-question sections to that stage. Produces a tight briefing at jobs/{slug}/company_research.md and archives source material under jobs/{slug}/research/ with an index.
+
 ---
 
 # Company Research
@@ -43,6 +44,7 @@ Run these all at once. Substitute `<YEAR>` and `<YEAR-1>` with the current and p
 Two-tier fetch policy. Don't waste turns fighting blocks.
 
 **Fetch directly** (these usually work):
+
 - Official company site (homepage + careers/about)
 - Most recent funding announcement on TechCrunch, PR Newswire, BusinessWire, the company's own newsroom
 - Engineering blog hosted on the company's own subdomain (e.g. `engineering.<company>.com`, `<company>.com/blog`, `<company>.com/engineering`)
@@ -52,6 +54,7 @@ Two-tier fetch policy. Don't waste turns fighting blocks.
 - Wikipedia for established companies
 
 **Skip the direct fetch — go straight to search snippets** (these almost always 403, JS-render, or require login):
+
 - Glassdoor (any URL)
 - LinkedIn (any URL — including company pages and employee searches)
 - Crunchbase, PitchBook, CB Insights detail pages
@@ -102,21 +105,37 @@ Save `jobs/<slug>/research/index.md` listing each archived source file with a on
 
 This makes it easy to revisit specific sources later without re-running the research.
 
-### 10. Identify high-value paste candidates
+### 10. Track blocked URLs and surface them inside Homework
 
-Before writing the chat output, look at where the summary is thinnest or most uncertain — usually a section sourced entirely from snippets where the gap meaningfully changes the user's read on the company. Identify 0–2 specific URLs the user could open in their browser and paste back, where the fuller content would substantially raise confidence on a real decision point. Examples:
+Throughout steps 4–6, keep a running list of every URL that came back blocked, 403'd, JS-rendered to empty, or otherwise didn't yield full content — including the snippet-mode sources you didn't even try to fetch. For each one, note in one short phrase what content was being hoped for (e.g. "full Glassdoor reviews," "Levels.fyi comp detail," "headcount tenure breakdown").
 
-- Top Glassdoor reviews if the culture/red-flag section is built on thin snippets and the user is seriously considering the role
-- A specific Levels.fyi detail page if comp data is critical and only partial snippets surfaced
-- A specific Blind thread if there's a strong signal in the snippet but you can't see the rest
+Add a fourth subsection to the **Your Homework** section of the report: **Rescue blocked URLs (optional)**. Tier it:
 
-Skip this if the existing report is already high-confidence on the things that matter. **Do not** pad the list with "could-be-nice" pastes — only include a paste candidate if it would actually move a decision.
+- **High-value** — would meaningfully change the report if rescued. Usually 0–2 URLs. Examples: top Glassdoor reviews when the culture section is the thin link, a specific Levels.fyi page when comp is decision-critical, a specific Blind thread with a strong snippet signal.
+- **Other** — everything else that hit a wall. The user may or may not care to rescue these.
 
-Save these as a `## Paste Candidates` section near the bottom of `company_research.md`, with the URL and a one-line reason for each. Reference it in the chat output (see next step) so the user knows it's there.
+Format:
+
+```markdown
+**Rescue blocked URLs (optional):**
+
+Open any of these in your browser, save as markdown (preferred — see README) or PDF, and paste/upload back to deepen the relevant section without redoing the rest.
+
+High-value (would meaningfully change the report):
+- https://glassdoor.com/Reviews/Acme-... — full reviews to close the culture red flag
+- https://levels.fyi/companies/acme — verified comp bands
+
+Other:
+- https://crunchbase.com/organization/acme — funding history detail
+- https://linkedin.com/company/acme/people — headcount tenure breakdown
+- https://medium.com/acme-engineering/post-x — engineering blog post
+```
+
+Reference the count in the chat output (next step) so the user knows where to look. If absolutely nothing was blocked (rare), omit this subsection.
 
 ### 11. Output in chat
 
-Post the file link followed by a 5-line TL;DR. **Do not paste the full doc into chat.** If you identified paste candidates in step 10, add a single line below the TL;DR pointing to them.
+Post the file link followed by a 5-line TL;DR. **Do not paste the full doc into chat.** If the Homework section ended up with a "Rescue blocked URLs" subsection, add a single line below the TL;DR noting the count.
 
 ```
 [View the research](computer://...path to company_research.md...)
@@ -127,10 +146,10 @@ Post the file link followed by a 5-line TL;DR. **Do not paste the full doc into 
 - **Red flag:** <strongest concern>
 - **Probe:** <single most important thing to ask before going deep>
 
-_If you want to deepen this: <N> paste candidate(s) listed at the bottom of the report._
+_<N> blocked URLs (incl. <H> high-value) under Homework — paste/upload any to deepen specific sections._
 ```
 
-If there are no paste candidates, omit the trailing line.
+If nothing was blocked, omit the trailing line.
 
 ---
 
@@ -206,7 +225,7 @@ What's known, with source. Note confidence (full page vs. snippets).
 - Anything warranting a direct question before going deep
 
 ## Your Homework
-<Use the stage-tailored set from the question banks at the bottom of the skill file.>
+<Use the stage-tailored set from the question banks at the bottom of the skill file. Three subsections from the bank: "Look up yourself," "Ask the recruiter," "Ask in the interview." Add a fourth subsection — "Rescue blocked URLs (optional)" — populated per step 10, tiered into high-value and other. Omit the rescue subsection only if literally nothing was blocked.>
 
 ## Recent News
 Bullet list, past 12–18 months. Launches, funding, leadership, layoffs.
@@ -219,9 +238,6 @@ Bullet list, past 12–18 months. Launches, funding, leadership, layoffs.
 
 ## Sources
 - [Title](URL)
-
-## Paste Candidates
-<Optional. 0–2 URLs the user could open in their browser and paste back to deepen specific sections. Each entry: URL + one-line reason. Omit this whole section if the report is already high-confidence on what matters.>
 ```
 
 ---
@@ -233,12 +249,14 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 ### early (pre-seed / seed / Series A)
 
 **Look up yourself:**
+
 - Founder backgrounds (LinkedIn, prior companies, prior exits)
 - Cap-table signals (AngelList, Crunchbase) — board composition, investor reputation
 - Estimate runway from last raise + plausible burn
 - Any cofounder departures or early exec turnover
 
 **Ask the recruiter (screen call):**
+
 - Current burn and runway
 - Customer traction — paying customers, ARR if disclosed
 - Next-milestone metrics (Series A/B targets)
@@ -246,6 +264,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Vesting cliff and acceleration on change of control
 
 **Ask in the interview:**
+
 - Who are the first 10–20 customers and how were they acquired
 - How is the product roadmap decided — founder-led, customer-led, hybrid
 - What does the 12-month plan look like and what would derail it
@@ -255,6 +274,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 ### growth (Series B–D)
 
 **Look up yourself:**
+
 - Levels.fyi for comp (often partial at this stage)
 - Blind for insider takes (requires account)
 - LinkedIn: recent departures (past employees filter, sorted by end date)
@@ -262,6 +282,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Any down-round or layoff news in the past 18 months
 
 **Ask the recruiter (screen call):**
+
 - Backfill or new headcount
 - Why the role is open
 - Interview process and timeline
@@ -269,6 +290,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Equity refresh cadence
 
 **Ask in the interview:**
+
 - How is the team structured and where does it sit in the org
 - What does success look like in the first 6 months
 - Ratio of new feature work vs. platform/scale work
@@ -279,6 +301,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 ### late_private (Series E+ / pre-IPO)
 
 **Look up yourself:**
+
 - Levels.fyi (usually solid at this size)
 - Secondary market signals (Forge, EquityZen) for last tender pricing
 - Recent exec turnover — especially CFO, often an IPO signal
@@ -286,12 +309,14 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Glassdoor trend — improving or declining over the last year
 
 **Ask the recruiter (screen call):**
+
 - IPO timeline if any
 - RSU vs options, vesting schedule, refresh policy
 - Internal mobility — how often do people change teams
 - Comp band for the level — willingness to share
 
 **Ask in the interview:**
+
 - Which org / division and how does it interact with the rest of the company
 - How are decisions made — top-down, team-led, RFC culture
 - Where does bureaucracy slow you down — what's the floor
@@ -301,6 +326,7 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 ### public
 
 **Look up yourself:**
+
 - Latest 10-K and most recent earnings call (look for division mentions)
 - Stock performance over last 1–3 years
 - Recent layoffs or restructuring announcements
@@ -308,12 +334,14 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Glassdoor — division-specific reviews if findable
 
 **Ask the recruiter (screen call):**
+
 - Stock refresh / RSU schedule and policy
 - Division-specific comp bands
 - Internal mobility / transfer policy
 - Sign-on stock and vesting cliff
 
 **Ask in the interview:**
+
 - Which BU / division and its P&L health
 - Has this division had layoffs or hiring freezes
 - How is engineering investment decided — division leadership or corporate
@@ -323,17 +351,20 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 ### bootstrapped
 
 **Look up yourself:**
+
 - Founder interviews / podcasts (founders of bootstrapped companies talk publicly more often than VC-backed ones)
 - Any disclosed revenue, profitability, or growth numbers
 - Glassdoor reviews — culture is usually founder-shaped
 - Recent product cadence — slow can be deliberate or a problem
 
 **Ask the recruiter (screen call):**
+
 - Profit-sharing, bonus structure, or any equity-equivalent
 - Comp transparency and band
 - Remote policy and time-zone expectations
 
 **Ask in the interview:**
+
 - How is engineering investment decided without VC pressure
 - What's the growth pace — what does ambitious look like here
 - How are technical decisions made — founder veto, team-led, hybrid
@@ -351,4 +382,4 @@ Pick the bank matching the detected stage. Each bank populates the three subsect
 - Don't directly fetch Glassdoor, LinkedIn, Crunchbase, Levels.fyi, Blind, Medium, or Notion-hosted pages — go straight to search snippets for those. It's the normal mode, not a failure.
 - If only a company name was provided (no posting), search for current open roles and note what was found, but don't block on it.
 - If the user later says "treat as growth" (or any other stage), regenerate just the Homework section using that bank — don't redo the research.
-- If the user pastes content from a paste candidate URL, fold it into the relevant section and bump that section's confidence. Don't redo the rest of the research.
+- If the user pastes/uploads content from a blocked URL, fold it into the relevant section, bump that section's confidence, and remove the URL from the Blocked Sources list. Don't redo the rest of the research. Pasted markdown, pasted plain text, and uploaded PDFs all work — markdown is cleanest because PDFs introduce layout artifacts.
