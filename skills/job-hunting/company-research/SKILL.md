@@ -31,6 +31,7 @@ Run all of the following searches simultaneously:
 2. `<company> engineering blog tech stack data`
 3. `<company> Glassdoor reviews 2025 2026`
 4. `<company> layoffs news leadership 2025 2026`
+5. `<company> interview process`
 
 ### Step 4 — Fetch promising URLs in parallel
 
@@ -39,7 +40,9 @@ From the search results, identify the best 4-6 URLs to fetch. Prioritize:
 - Most recent funding announcement (PR Newswire, TechCrunch, etc.)
 - Tech stack source (Himalayas, StackShare, engineering blog)
 - Glassdoor (may return 403 — save snippets from search results if so)
+- Any product blog posts
 - Any engineering blog posts
+- Interview process pages (Glassdoor, Blind snippets, Notion careers pages)
 
 Fetch them in parallel. Save each fetched page to `jobs/<slug>/research/` as a descriptive markdown filename (e.g. `techcrunch_series_b.md`, `afresh_com_overview.md`). Each file must include a source URL and fetch date at the top.
 
@@ -56,36 +59,97 @@ Write `jobs/<slug>/company_research.md` using the structure below. Be honest abo
 ```markdown
 # <Company> — Company Research
 
-*Researched: <date>*
+**Date:** <date>
+**Source:** <how this came up — recruiter, job board, referral, etc.>
+**Role:** <title and team if known>
+**Website:** <URL>
 
-## The Business
-- **What they do / who pays:** ...
-- **Funding stage:** ...
-- **Recent news:** ...
-- **Customers:** ...
-- **Competitors:** ...
+---
+
+## What They Do
+- What the product does and who pays for it
+- The core value proposition / product thesis
+- Notable customers
+- Key competitors
+
+## Company Vitals
+
+| | |
+|---|---|
+| Founded | |
+| Stage | |
+| Total raised | |
+| Last round | <amount, date, lead investor> |
+| Headcount | |
+| Growth | |
+| Health | <layoffs? retention signals? growth vs. contraction?> |
+| HQ / Remote | |
+
+**Investors:** ...
+
+**Funding history:**
+
+| Round | Amount | Date | Lead |
+|-------|--------|------|------|
+| Seed | | | |
+| Series A | | | |
+| Series B | | | |
+
+## Tech Stack
+- **Tech stack:** <stated synopsis; note if unconfirmed>
+- **Data maturity:** ...
+- **Engineering blog:** ...
+
+| Layer | Technologies |
+|-------|-------------|
+| Cloud | |
+| Backend | |
+| Frontend | |
+| Databases | |
+| Data / pipelines | |
+| Auth | |
+| Observability | |
+| CI/CD | |
+| Security | |
+
+Note any relevant absences (e.g. no Spark/Kafka/Kubernetes).
 
 ## The Role & Team
 - **What's open:** ...
 - **Role focus:** ...
-- **Comp:** ...
-- **Why the role is open:** ...
+- **Seniority:** ...
+- **Scope:** ...
+- **Comp:** <stated range or estimate; note if unconfirmed>
+- **Why the role is open:** <stated reason; note if unconfirmed>
 
-## The Work
-- **Tech stack:** ...
-- **Data maturity:** ...
-- **Engineering blog:** ...
+**What they look for:** (from job description language)
 
-## Culture & Work Environment
-- **Glassdoor signal:** ...
-- **Headcount:** ...
-- **Remote policy:** ...
+**Culture emphasis:** (any hiring philosophy language — "we hire for slope", etc.)
+
+## Culture & Benefits
+
+- Remote policy and office situation
+- Team size and ownership model
+- Engineering culture signals (blog, talks, etc.)
+- Glassdoor signal: <rating, common themes, recency>
+
+**Benefits (if found):**
+- Health/dental/vision
+- 401(k)
+- PTO
+- Equity
+- Other
+
+## Interview Process
+
+What's known about the process — stages, format, who's involved, what the technical challenge looks like. Note the source (Glassdoor snippets, Notion page, direct research) and how confident you are in it.
+
 
 ## Red Flags to Probe
-- ...
 
-## Honest Fit Assessment
-...
+- Any concerns surfaced in research
+- Things that were conspicuously absent
+- Anything that warrants a direct question before going deep
 
 ## Your Homework
 
@@ -111,6 +175,18 @@ Things that couldn't be confirmed through public research. Check these before or
 - [ ] What does the equity/options situation look like (for private companies)?
 - [ ] What happened to the perks/benefits that were cut? (if Glassdoor flagged this)
 
+## Recent News
+
+Bullet list of notable news from the past 12–18 months. Include launches, funding, leadership changes, layoffs.
+
+## Leadership
+
+| Name | Role | Background |
+|------|------|------------|
+| | | |
+
+Note anything relevant: new hires, recent departures, founder involvement in eng, etc.
+
 ## Sources
 - [Title](URL)
 ```
@@ -128,3 +204,4 @@ Print the full contents of `company_research.md` in the conversation so the user
 - Engineering blogs on Medium and similar SPA sites often don't render — note this if it happens.
 - If the job posting URL is not provided, search for open roles at the company and note what was found.
 - Always save source files before writing the summary — the summary should be synthesized from what was actually fetched, not from memory.
+- Notion pages at companies often JS-render and return blank — note this and try to infer content from search snippets or other sources.
