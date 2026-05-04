@@ -15,15 +15,15 @@ Research a company for job application purposes. Produces a filled-in research c
 
 You are helping the user research a company they're considering applying to. Follow these steps exactly.
 
-### Step 1 — Set up the directory
+### 1. Set up the directory
 
-Create `jobs/<company-slug>/research/` if it doesn't exist. The company slug is the company name lowercased with spaces replaced by underscores (e.g. "Afresh Technologies" → `afresh`; use a short, obvious slug).
+Create `jobs/<slug>/research/` if it doesn't exist. The slug is a short, obvious lowercased form of the company name (e.g. "Afresh Technologies" → `afresh`, "Stripe Inc." → `stripe`).
 
-### Step 2 — Fetch the job posting (if URL provided)
+### 2. Fetch the job posting (if URL provided)
 
 Fetch the job posting URL. Save the raw content to `jobs/<slug>/research/job_posting.md` with a source URL header and fetch date.
 
-### Step 3 — Run research searches in parallel
+### 3z. Run research searches in parallel
 
 Run all of the following searches simultaneously:
 
@@ -33,7 +33,7 @@ Run all of the following searches simultaneously:
 4. `<company> layoffs news leadership 2025 2026`
 5. `<company> interview process`
 
-### Step 4 — Fetch promising URLs in parallel
+### 4. Fetch promising URLs in parallel
 
 From the search results, identify the best 4-6 URLs to fetch. Prioritize:
 - Official company website (main page + careers/about)
@@ -46,11 +46,11 @@ From the search results, identify the best 4-6 URLs to fetch. Prioritize:
 
 Fetch them in parallel. Save each fetched page to `jobs/<slug>/research/` as a descriptive markdown filename (e.g. `techcrunch_series_b.md`, `afresh_com_overview.md`). Each file must include a source URL and fetch date at the top.
 
-### Step 5 — Save Glassdoor/review snippets
+### 5. Save Glassdoor/review snippets
 
 If Glassdoor blocks the fetch (403), save a file `jobs/<slug>/research/glassdoor_snippets.md` with whatever review content was available in the search snippets. Note clearly that it's partial/snippet-only.
 
-### Step 6 — Write the compiled research summary
+### 6. Write the compiled research summary
 
 Write `jobs/<slug>/company_research.md` using the structure below. Be honest about gaps — if something wasn't surfaced, say so rather than leaving a blank or fabricating.
 
@@ -193,7 +193,7 @@ Note anything relevant: new hires, recent departures, founder involvement in eng
 
 ---
 
-### Step 7 — Output the summary in the conversation
+### 7. Output the summary in the conversation
 
 Print the full contents of `company_research.md` in the conversation so the user can read it without opening the file.
 
