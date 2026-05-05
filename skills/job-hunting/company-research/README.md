@@ -6,8 +6,8 @@ A Claude skill for researching a company before a job application or interview. 
 
 For each company you research, the skill produces:
 
-- `jobs/{slug}/company_research.md` — a single-document briefing covering what they do, vitals, tech stack, the role, culture & benefits, interview process, red flags, stage-tailored homework, recent news, leadership, and sources
-- `jobs/{slug}/research/` — every fetched source saved as a markdown file, plus an `index.md` listing each one with a one-line description
+- `companies/{slug}/company_research.md` — a single-document briefing covering what they do, vitals, tech stack, the role, culture & benefits, interview process, red flags, stage-tailored homework, recent news, leadership, and sources
+- `companies/{slug}/research/` — every fetched source saved as a markdown file, plus an `index.md` listing each one with a one-line description
 - A 5-line TL;DR posted in chat with a link to the full file
 
 The briefing only includes sections it has real content for. Reports vary in length depending on how public the company is — a small private company might run 1.5 pages, a Databricks-scale company 3+ pages.
@@ -96,5 +96,5 @@ The YAML frontmatter `description` controls when the skill triggers. If it's not
 
 - **Run it once on a company you know well** before relying on it for a real prep cycle — that calibrates how much to trust each section.
 - **Don't over-fetch.** Asking the skill to research five companies in one go is fine; it parallelizes. Asking it to deeply research one company and then immediately re-research with new queries is usually wasted effort — the original sources are already archived.
-- **Use the source index.** When you remember "I read something about their CFO leaving" but can't find it, `jobs/{slug}/research/index.md` tells you which file to open.
+- **Use the source index.** When you remember "I read something about their CFO leaving" but can't find it, `companies/{slug}/research/index.md` tells you which file to open.
 - **Override the stage when needed.** If you know the company better than the public data shows (recent down round, upcoming acquisition, etc.), telling Claude the right stage upfront saves a regeneration.

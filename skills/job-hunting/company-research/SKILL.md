@@ -1,6 +1,6 @@
 ---
 name: company-research
-description: Research a company for a job. Use when the user is interviewing at, applying to, evaluating an offer from, or sizing up a potential employer — triggers on phrases like "research {company}", "I have an interview at {company}", "should I apply to {company}", "what do I need to know about {company}", or when a job posting URL is shared with intent to apply. Auto-detects company stage (early startup, growth, late-stage private, public, bootstrapped) and tailors the homework and interview-question sections to that stage. Produces a tight briefing at jobs/{slug}/company_research.md and archives source material under jobs/{slug}/research/ with an index.
+description: Research a company for a job. Use when the user is interviewing at, applying to, evaluating an offer from, or sizing up a potential employer — triggers on phrases like "research {company}", "I have an interview at {company}", "should I apply to {company}", "what do I need to know about {company}", or when a job posting URL is shared with intent to apply. Auto-detects company stage (early startup, growth, late-stage private, public, bootstrapped) and tailors the homework and interview-question sections to that stage. Produces a tight briefing at companies/{slug}/company_research.md and archives source material under companies/{slug}/research/ with an index.
 
 ---
 
@@ -15,7 +15,7 @@ description: Research a company for a job. Use when the user is interviewing at,
 
 ### 1. Set up the directory
 
-Create `jobs/<slug>/research/` if it doesn't exist. The slug is a short, obvious lowercased form of the company name (e.g. "Afresh Technologies" → `afresh`, "Stripe Inc." → `stripe`).
+Create `companies/<slug>/research/` if it doesn't exist. The slug is a short, obvious lowercased form of the company name (e.g. "Afresh Technologies" → `afresh`, "Stripe Inc." → `stripe`).
 
 ### 2. Get the current date
 
@@ -23,7 +23,7 @@ Funding/news queries need real years, not stale ones. Use bash `date +%Y` to get
 
 ### 3. Fetch the job posting (if provided)
 
-Save to `jobs/<slug>/research/job_posting.md` with a source URL and fetch date header. Extract any tech stack mentions verbatim — frameworks, languages, cloud providers, data tools — these go directly into the Tech Stack table later, ahead of any third-party tracker.
+Save to `companies/<slug>/research/job_posting.md` with a source URL and fetch date header. Extract any tech stack mentions verbatim — frameworks, languages, cloud providers, data tools — these go directly into the Tech Stack table later, ahead of any third-party tracker.
 
 ### 4. Run searches in parallel
 
@@ -64,7 +64,7 @@ Two-tier fetch policy. Don't waste turns fighting blocks.
 - Medium and Notion-hosted pages (JS-render to empty)
 - Indeed, Comparably, Built In review pages
 
-For skipped sources, save the search-result snippets to `jobs/<slug>/research/<source>_snippets.md` with a header line: `# <Source> — snippet-only (gated/JS-rendered, not fetched directly)`. This is the **normal path** for these sources, not a failure mode — narrate them as snippet-sourced rather than as "blocked."
+For skipped sources, save the search-result snippets to `companies/<slug>/research/<source>_snippets.md` with a header line: `# <Source> — snippet-only (gated/JS-rendered, not fetched directly)`. This is the **normal path** for these sources, not a failure mode — narrate them as snippet-sourced rather than as "blocked."
 
 ### 6. Edge cases
 
@@ -89,11 +89,11 @@ State the detected stage and your one-line reasoning at the top of the summary s
 
 ### 8. Write the summary
 
-Save to `jobs/<slug>/company_research.md` using the template below. **Omit sections that have nothing real in them** — don't leave empty skeletons. "Not surfaced" is fine when called for; never fabricate. Pull the right question bank for the detected stage from the banks at the bottom of this file.
+Save to `companies/<slug>/company_research.md` using the template below. **Omit sections that have nothing real in them** — don't leave empty skeletons. "Not surfaced" is fine when called for; never fabricate. Pull the right question bank for the detected stage from the banks at the bottom of this file.
 
 ### 9. Write the source index
 
-Save `jobs/<slug>/research/index.md` listing each archived source file with a one-line description and the source URL. Format:
+Save `companies/<slug>/research/index.md` listing each archived source file with a one-line description and the source URL. Format:
 
 ```
 # Sources Index
