@@ -71,7 +71,7 @@ For skipped sources, save the search-result snippets to `companies/<slug>/resear
 - **No engineering blog exists** — Note the absence in the summary. That's a signal about engineering culture, not a fetch failure.
 - **A directly-fetched page comes back empty** (just nav chrome, "loading…", or a redirect to a login wall) — treat it as JS-rendered, fall back to search snippets, label the snippet file accordingly. Don't retry.
 - **Search returns nothing for a query** — Note the gap in the summary as "not surfaced." Don't fabricate; don't fetch random adjacent pages hoping something appears.
-- **Disambiguation needed** — If the company name is ambiguous (e.g. "Manifold" — multiple companies exist), fetch the canonical domain first to confirm what you're researching, then build searches around the actual company name from that homepage. Add a "Disambiguation" line at the top of the summary stating which company this is and which it is NOT.
+- **Disambiguation needed** — If the company name is ambiguous (e.g. "lattice" — multiple companies exist ex. lattice.com (HR SaaS) or latticesemi.com (chips)), fetch the canonical domain first to confirm what you're researching, then build searches around the actual company name from that homepage. Add a "Disambiguation" line at the top of the summary stating which company this is and which it is NOT.
 
 ### 7. Detect company stage
 

@@ -35,7 +35,7 @@ This is a skill, not a slash command — trigger it with natural language:
 
 The skill works best when you give it:
 
-1. The exact company name, disambiguated if needed (e.g. "manifold.ai" rather than just "Manifold," since several companies share the name)
+1. The exact company name, disambiguated if needed (e.g. "lattice.com" rather than just "lattice," since several companies may share the name)
 2. A job posting URL if you have one — the posting is the most reliable source for the actual tech stack
 
 ## The TL;DR format
