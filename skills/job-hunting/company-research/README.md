@@ -26,7 +26,7 @@ Once it's there, Claude will load it automatically when you mention researching 
 
 ## How to use it
 
-This is a skill, not a slash command — trigger it with natural language:
+You can trigger this skill with natural language or with the `/company-research` slash command:
 
 - "Research Stripe for me, I'm interviewing next week"
 - "What do I need to know about Anthropic before I apply?"
@@ -68,7 +68,7 @@ The current question banks are tilted toward engineering and data roles. If you'
 
 ## Known limitations
 
-Some sites can't be fetched directly — Glassdoor, LinkedIn, Crunchbase, Levels.fyi, Blind, Reddit, and Medium- or Notion-hosted pages. Some are blocked by Cowork's tool-level domain restrictions; others (like Glassdoor) actively reject server-side fetches. The skill expects this and falls back to search-result snippets for those sources. Sections built from snippets carry "snippet-only" markers — they're not empty, but confidence is lower than a fully-fetched page.
+Some sites can't be fetched directly — Glassdoor, LinkedIn, Crunchbase, Levels.fyi, Blind, Reddit, and Medium- or Notion-hosted pages. Some actively reject server-side fetches (Glassdoor being the clearest example); others require a logged-in session or JavaScript rendering that isn't available in a non-browser context. The skill expects this and falls back to search-result snippets for those sources. Sections built from snippets carry "snippet-only" markers — they're not empty, but confidence is lower than a fully-fetched page.
 
 When a section is too thin to act on, the **Your Homework** section of the report includes a "Rescue blocked URLs (optional)" subsection listing every URL that 403'd or came back empty, split into "high-value" (0–2 URLs that would meaningfully change the report) and "other" (the rest, in case you want to fill a gap that wasn't flagged as critical). Open any of them in your browser, then paste or upload the content back — Claude will fold it into the relevant section, bump that section's confidence, remove the URL from the rescue list, without redoing the rest of the research.
 

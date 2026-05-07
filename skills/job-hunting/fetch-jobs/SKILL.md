@@ -15,7 +15,19 @@ description: Fetch and save current job openings for a company. Use when checkin
 
 ### 1. Resolve the company slug
 
-Use the existing slug from `companies/` if the company is already tracked. If it's a new company not yet in `companies/`, create the directory and add it to `tracker.md` under Watching with a note "jobs fetched, no full research yet."
+Use the existing slug from `companies/` if the company is already tracked. If it's a new company not yet in `companies/`, create the directory.
+
+### 1.5. Check for tracker.md (optional)
+
+Look for `tracker.md` in the same directory as `companies/`. This file is optional — if it doesn't exist, skip all tracker steps.
+
+If found, it tracks companies across four sections: **Applying**, **Watching**, **Pass**, and others. Each section is a markdown table.
+
+- **Applying** columns: `Company | Status | Notes | Research`
+- **Watching** columns: `Company | Careers Page | Check Back When | Notes | Research`
+- **Pass** columns: `Company | Careers Page | Date | Reason`
+
+Note which section (if any) the target company already appears in. Hold this — after step 6 you'll use it to suggest tracker updates.
 
 ### 2. Get the careers page
 
@@ -44,7 +56,7 @@ If the careers page is JS-rendered and shows nothing, search `<company> jobs sit
 
 ### 3.5 Load or build the candidate profile
 
-Check for `profile.md` at the project root.
+Check for `profile.md` in the same directory as `companies/`.
 
 - **If found:** load it and use it for fit scoring in step 4.
 - **If not found:** ask:
@@ -120,6 +132,24 @@ If nothing relevant is open, say so clearly and suggest checking back when a mat
 
 If the company has no publicly listed openings at all, note that too.
 
+### 6.5. Suggest tracker updates (if tracker.md was found)
+
+After the role table, add a short "Tracker" line suggesting what to update — don't make changes automatically, just surface what makes sense:
+
+- **Company not in tracker + strong-fit or possible role found** → suggest adding to Applying with a one-line note summarizing the role, comp, and fit.
+- **Company in Watching + strong-fit role found** → suggest moving to Applying. Include a draft row with Status "Researching" and a note covering role title, comp, and stack fit.
+- **Company in Watching + no fit roles** → suggest updating the "Check Back When" field if something more specific is now known (e.g. "Staff Data Eng role opens" rather than a generic note).
+- **Company in Applying** → no tracker change needed; just note what was found inline.
+- **Company not in tracker + no relevant roles** → suggest adding to Watching with the careers page URL and a "Check Back When" condition.
+- **Company in Pass** → note the status, don't suggest any tracker change.
+
+Format the suggestion as a blockquote so it's visually distinct from the role table:
+
+```
+> **Tracker:** Suggest moving Acme from Watching → Applying.
+> Draft row: `| Acme | Researching | Senior Data Engineer; $170–200K; Snowflake+dbt stack — strong fit | [companies/acme](companies/acme/) |`
+```
+
 ---
 
 ## Notes & constraints
@@ -129,3 +159,5 @@ If the company has no publicly listed openings at all, note that too.
 - Do not re-save a job posting that's already in `companies/<slug>/jobs/` unless the posting has changed.
 - Careers pages are often JS-rendered. If a direct fetch comes back empty, go to search snippets or the job board directly — don't retry the main site.
 - Keep the output tight. The user wants to know what's open and whether it's worth caring about, not a wall of text.
+- `tracker.md` is optional. Never create it, never error if it's absent. Only integrate with it when it already exists at the same level as `companies/`.
+- Suggest tracker edits — don't make them. The user owns the tracker; surface draft rows they can paste in.
